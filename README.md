@@ -258,7 +258,7 @@ MIT © 2025 — free to use, fork, and build on.
 ---
 
 <div align="center">
-
+**Developed by Aayush Badoni**
 Built with curiosity, caffeine, and a belief that the web should be readable by everyone.
 
 </div>
