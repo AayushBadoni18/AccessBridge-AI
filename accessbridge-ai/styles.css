@@ -1,0 +1,12 @@
+/*
+  AccessBridge AI — styles.css
+  This file is injected alongside content.js.
+  All injected UI uses Shadow DOM so this file is intentionally minimal.
+  It only serves as a fallback/host-level reset for our host elements.
+*/
+
+#ab-panel-host,
+#ab-tooltip-host {
+  all: initial;
+  display: block;
+}

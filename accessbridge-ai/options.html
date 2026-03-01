@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AccessBridge AI — Settings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap" rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-base: #0f0f13;
+      --bg-card: rgba(28, 28, 34, 0.96);
+      --bg-input: rgba(255, 255, 255, 0.055);
+      --bg-input-focus: rgba(255, 255, 255, 0.085);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --border-focus: rgba(255, 255, 255, 0.28);
+      --text-primary: rgba(255, 255, 255, 0.92);
+      --text-secondary: rgba(255, 255, 255, 0.46);
+      --text-muted: rgba(255, 255, 255, 0.22);
+      --accent: rgba(255, 255, 255, 0.9);
+      --accent-text: #111;
+      --radius: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --green: rgba(130, 220, 130, 0.3);
+      --green-text: rgba(160, 255, 160, 0.9);
+      --red: rgba(255, 80, 80, 0.25);
+      --red-text: rgba(255, 130, 120, 0.95);
+    }
+
+    html,
+    body {
+      min-height: 100vh;
+      font-family: 'Lexend', system-ui, sans-serif;
+      background: var(--bg-base);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      font-weight: 200;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 5% 100%, rgba(80, 60, 200, 0.18) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 95% 5%, rgba(40, 120, 200, 0.1) 0%, transparent 55%);
+      pointer-events: none;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    /* ── Page Header ── */
+    .page-header {
+      margin-bottom: 36px;
+    }
+
+    .page-header-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .page-icon {
+      font-size: 24px;
+    }
+
+    .page-title {
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+    }
+
+    .page-subtitle {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-left: 36px;
+    }
+
+    /* ── Section ── */
+    .section {
+      margin-bottom: 24px;
+    }
+
+    .section-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      padding-left: 2px;
+    }
+
+    /* ── Card ── */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top-color: var(--border-strong);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      box-shadow:
+        0 0 0 0.5px rgba(0, 0, 0, 0.45),
+        0 16px 48px rgba(0, 0, 0, 0.45);
+    }
+
+    .card+.card {
+      margin-top: 12px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .card-desc {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+      line-height: 1.55;
+    }
+
+    /* ── Input ── */
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+      letter-spacing: 0.03em;
+    }
+
+    .field-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .field-input {
+      flex: 1;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      font-size: 13px;
+      font-family: 'Lexend', sans-serif;
+      font-weight: 400;
+      color: var(--text-primary);
+      outline: none;
+      transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+      -webkit-appearance: none;
+    }
+
+    .field-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .field-input:focus {
+      background: var(--bg-input-focus);
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.04);
+    }
+
+    .field-hint {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+
+    .field-hint a {
+      color: var(--text-secondary);
+      text-decoration: underline;
+      text-decoration-color: rgba(255, 255, 255, 0.2);
+      text-underline-offset: 2px;
+      transition: color 0.15s;
+    }
+
+    .field-hint a:hover {
+      color: var(--text-primary);
+    }
+
+    /* ── Buttons ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-size: 13px;
+      font-family: 'Lexend', sans-serif;
+      font-weight: 200;
+      cursor: pointer;
+      transition: all 0.15s;
+      border: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .btn-primary:hover {
+      background: #fff;
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.11);
+      color: var(--text-primary);
+    }
+
+    .btn-ghost:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-danger {
+      background: rgba(255, 80, 80, 0.15);
+      color: var(--red-text);
+      border: 1px solid rgba(255, 80, 80, 0.2);
+    }
+
+    .btn-danger:hover {
+      background: rgba(255, 80, 80, 0.22);
+    }
+
+    /* ── Status badge ── */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 400;
+      margin-top: 10px;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .status-badge.show {
+      opacity: 1;
+    }
+
+    .status-badge.ok {
+      background: var(--green);
+      color: var(--green-text);
+      border: 1px solid rgba(130, 220, 130, 0.3);
+    }
+
+    .status-badge.err {
+      background: var(--red);
+      color: var(--red-text);
+      border: 1px solid rgba(255, 80, 80, 0.25);
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .status-badge.ok .status-dot {
+      background: var(--green-text);
+    }
+
+    .status-badge.err .status-dot {
+      background: var(--red-text);
+    }
+
+    /* ── Verbosity Slider ── */
+    .slider-labels {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .slider-label {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      color: var(--text-muted);
+      transition: color 0.2s;
+      user-select: none;
+    }
+
+    .slider-label.active {
+      color: var(--text-primary);
+    }
+
+    .slider-label.active .slider-label-icon {
+      transform: scale(1.2);
+    }
+
+    .slider-label-icon {
+      font-size: 22px;
+      transition: transform 0.2s;
+    }
+
+    .range-track {
+      position: relative;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.10);
+      border-radius: 6px;
+      margin: 0 0 10px;
+    }
+
+    .range-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      background: linear-gradient(90deg, rgba(160, 130, 255, 0.7), rgba(255, 255, 255, 0.75));
+      border-radius: 6px;
+      pointer-events: none;
+      transition: width 0.15s;
+    }
+
+    .range-thumb {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 20px;
+      height: 20px;
+      background: #fff;
+      border-radius: 50%;
+      box-shadow: 0 1px 6px rgba(0, 0, 0, 0.4), 0 0 0 3px rgba(255, 255, 255, 0.15);
+      pointer-events: none;
+      transition: left 0.15s;
+    }
+
+    input[type=range] {
+      position: absolute;
+      inset: -10px 0;
+      width: 100%;
+      opacity: 0;
+      cursor: pointer;
+      margin: 0;
+    }
+
+    /* ── Feature Toggles ── */
+    .feature-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .feature-toggle {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background 0.15s;
+      user-select: none;
+    }
+
+    .feature-toggle:hover {
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .feature-toggle input[type=checkbox] {
+      display: none;
+    }
+
+    .toggle-pill {
+      width: 34px;
+      height: 19px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 50px;
+      position: relative;
+      flex-shrink: 0;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .toggle-pill::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 11px;
+      height: 11px;
+      background: rgba(255, 255, 255, 0.35);
+      border-radius: 50%;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .feature-toggle.enabled .toggle-pill {
+      background: rgba(130, 220, 130, 0.28);
+      border-color: rgba(130, 220, 130, 0.35);
+    }
+
+    .feature-toggle.enabled .toggle-pill::after {
+      transform: translateX(15px);
+      background: rgba(160, 255, 160, 0.9);
+    }
+
+    .feature-info {
+      flex: 1;
+    }
+
+    .feature-name {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .feature-desc {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+      line-height: 1.45;
+    }
+
+    /* ── Divider ── */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 20px 0;
+    }
+
+    /* ── Model info table ── */
+    .model-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    .model-table th {
+      text-align: left;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0 12px 10px 0;
+    }
+
+    .model-table td {
+      padding: 7px 12px 7px 0;
+      border-top: 1px solid var(--border);
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+
+    .model-table td:first-child {
+      font-weight: 500;
+      color: var(--text-primary);
+      width: 40%;
+    }
+
+    .model-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-size: 10.5px;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    /* ── Action bar ── */
+    .action-bar {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    /* ── Toast ── */
+    .toast {
+      position: fixed;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%) translateY(8px);
+      background: rgba(20, 20, 24, 0.97);
+      border: 1px solid var(--border-strong);
+      border-radius: 50px;
+      padding: 9px 20px;
+      font-size: 13px;
+      color: var(--text-primary);
+      opacity: 0;
+      transition: opacity 0.2s, transform 0.2s;
+      pointer-events: none;
+      z-index: 999;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <!-- Page Header -->
+    <div class="page-header">
+      <div class="page-header-top">
+        <span class="page-icon">⚡</span>
+        <h1 class="page-title">AccessBridge AI</h1>
+      </div>
+      <p class="page-subtitle">Advanced settings — changes apply on the next page load.</p>
+    </div>
+
+    <!-- ── Section: Verbosity ── -->
+    <div class="section">
+      <div class="section-label">Reading Level</div>
+      <div class="card">
+        <div class="card-title">Verbosity level</div>
+        <div class="card-desc">Controls how AI responses are worded. Child is simple and friendly; Executive is concise
+          and bullet-driven.</div>
+        <div class="slider-labels">
+          <div class="slider-label" id="label-0">
+            <span class="slider-label-icon">🧒</span>
+            <span>Child</span>
+          </div>
+          <div class="slider-label active" id="label-1">
+            <span class="slider-label-icon">🧑</span>
+            <span>Standard</span>
+          </div>
+          <div class="slider-label" id="label-2">
+            <span class="slider-label-icon">💼</span>
+            <span>Executive</span>
+          </div>
+        </div>
+        <div class="range-track">
+          <div class="range-fill" id="rangeFill" style="width:50%"></div>
+          <div class="range-thumb" id="rangeThumb" style="left:50%"></div>
+          <input type="range" id="verbositySlider" min="0" max="2" step="1" value="1" />
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Section: Features ── -->
+    <div class="section">
+      <div class="section-label">Features</div>
+      <div class="card">
+        <div class="feature-list">
+
+          <label class="feature-toggle enabled" id="toggle-semanticSimplifier">
+            <input type="checkbox" name="semanticSimplifier" checked />
+            <div class="toggle-pill"></div>
+            <div class="feature-info">
+              <div class="feature-name"><span>🧠</span> Semantic Simplifier</div>
+              <div class="feature-desc">Right-click any selected text to rewrite it at your reading level</div>
+            </div>
+          </label>
+
+          <label class="feature-toggle enabled" id="toggle-spatialDescriber">
+            <input type="checkbox" name="spatialDescriber" checked />
+            <div class="toggle-pill"></div>
+            <div class="feature-info">
+              <div class="feature-name"><span>👁️</span> Scene Describer</div>
+              <div class="feature-desc">Right-click any image for a rich spatial accessibility description</div>
+            </div>
+          </label>
+
+          <label class="feature-toggle enabled" id="toggle-githubDecoder">
+            <input type="checkbox" name="githubDecoder" checked />
+            <div class="toggle-pill"></div>
+            <div class="feature-info">
+              <div class="feature-name"><span>📖</span> GitHub Decoder</div>
+              <div class="feature-desc">Injects a Quick Decode button into GitHub README headers</div>
+            </div>
+          </label>
+
+          <label class="feature-toggle enabled" id="toggle-socialSignal">
+            <input type="checkbox" name="socialSignal" checked />
+            <div class="toggle-pill"></div>
+            <div class="feature-info">
+              <div class="feature-name"><span>💬</span> Social Signal</div>
+              <div class="feature-desc">Decodes linguistic tone and intent in any selected message</div>
+            </div>
+          </label>
+
+          <label class="feature-toggle enabled" id="toggle-jargonTooltips">
+            <input type="checkbox" name="jargonTooltips" checked />
+            <div class="toggle-pill"></div>
+            <div class="feature-info">
+              <div class="feature-name"><span>💡</span> Jargon Tooltips</div>
+              <div class="feature-desc">Underlines technical terms on any page — hover for plain-English definitions
+              </div>
+            </div>
+          </label>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Section: Connection ── -->
+    <div class="section">
+      <div class="section-label">Connection</div>
+      <div class="card">
+        <div class="card-title">Test Connection</div>
+        <div class="card-desc">Verify the built-in API key is working and can reach OpenRouter.</div>
+        <button class="btn btn-ghost" id="testBtn">🔌 Test Connection</button>
+        <div class="status-badge" id="statusBadge">
+          <div class="status-dot"></div>
+          <span id="statusText"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Section: Models ── -->
+    <div class="section">
+      <div class="section-label">Models in Use</div>
+      <div class="card">
+        <div class="card-title">Assigned AI models</div>
+        <div class="card-desc">Each feature uses a specific free OpenRouter model. Vision features require a multimodal
+          model.</div>
+        <table class="model-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Model</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Simplifier, Social Signal, GitHub, Jargon</td>
+              <td><span class="model-tag">openai/gpt-4o-mini</span></td>
+            </tr>
+            <tr>
+              <td>Scene Describer (Vision)</td>
+              <td><span class="model-tag">nvidia/nemotron-nano-12b-v2-vl:free</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="field-hint" style="margin-top:14px;">
+          These are free-tier models on OpenRouter. If you have credits and want to use a different model, you can
+          override them below. Leave blank to use the defaults.
+        </p>
+        <div class="divider"></div>
+
+        <!-- Text model override -->
+        <div class="field-group">
+          <label class="field-label" for="textModelInput">Text model override (optional)</label>
+          <div class="field-row">
+            <input class="field-input" id="textModelInput" type="text"
+              placeholder="e.g. anthropic/claude-haiku or leave blank" autocomplete="off" />
+          </div>
+          <div class="field-hint">Used for Simplifier, Social Signal, GitHub Decoder, Jargon Tooltips.</div>
+        </div>
+
+        <!-- Vision model override -->
+        <div class="field-group">
+          <label class="field-label" for="visionModelInput">Vision model override (optional)</label>
+          <div class="field-row">
+            <input class="field-input" id="visionModelInput" type="text" placeholder="e.g. openai/gpt-4o or leave blank"
+              autocomplete="off" />
+          </div>
+          <div class="field-hint">Used for Scene Describer. Must be a model that supports image inputs.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Section: API Key ── -->
+    <div class="section">
+      <div class="section-label">API Key</div>
+      <div class="card">
+        <div class="card-title">Custom API Key</div>
+        <div class="card-desc">
+          A built-in API key is already active — you don't need to add your own. If you want to use your own OpenRouter
+          key (recommended for heavy use), enter it here.
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="apiKeyInput">OpenRouter API key (optional)</label>
+          <div class="field-row">
+            <input class="field-input" id="apiKeyInput" type="password"
+              placeholder="sk-or-v1-… (leave blank to use built-in key)" autocomplete="off" />
+          </div>
+          <div class="field-hint">
+            Get a free key at <a href="https://openrouter.ai/keys" target="_blank">openrouter.ai/keys</a>.
+            Your key is stored locally and never sent anywhere except OpenRouter.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Action Bar ── -->
+    <div class="action-bar">
+      <button class="btn btn-primary" id="saveBtn">Save Changes</button>
+      <button class="btn btn-ghost" id="resetBtn">Reset to Defaults</button>
+    </div>
+
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="options.js"></script>
+</body>
+
+</html>
